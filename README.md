@@ -14,7 +14,7 @@ Hasilnya: aplikasi web Dapodik 2027 berjalan penuh di server Linux.
 ### 1. Instalasi pertama kali
 
 ```bash
-cd /home/seira/Projects/dapodik
+cd dapodik        # folder tempat repo ini berada
 ./install.sh
 ```
 
@@ -22,11 +22,14 @@ Skrip akan:
 
 1. Membangun image Docker (PHP 7.2 + Apache + ionCube Loader Linux).
 2. Menjalankan container PostgreSQL dan web.
-3. Membuat database `dapodik_app` dan mengimpornya.
-4. Mengatur `search_path` PostgreSQL.
+3. Menunggu PostgreSQL siap menerima koneksi.
+4. Menyelaraskan `app/dataweb/apps/tmp/install.ini`.
+5. Membuat database `dapodik_app` (bila belum ada) dan mengatur
+   `search_path` PostgreSQL.
 
-Impor database `pendataan` (52 MB) berjalan otomatis saat container database
-pertama kali dinyalakan, lewat skrip di `/docker-entrypoint-initdb.d`.
+Impor database `pendataan` (±50 MB, 271 tabel) berjalan otomatis saat
+container database pertama kali dinyalakan, lewat skrip di
+`/docker-entrypoint-initdb.d`.
 
 ### 2. Mengakses aplikasi
 
@@ -172,26 +175,66 @@ Kesehatan resource setelah pengujian beban: `dapodik_web` ±103 MB memori,
 
 ## Struktur folder
 
+Isi repositori sesuai yang ter-commit di GitHub (7.753 berkas, 80 MB):
+
 ```
 dapodik/
-├── Dapodik_2027.exe          # installer asli (tidak diubah)
-├── app/                      # hasil pembongkaran installer (300 MB)
-│   ├── config/               # install.ini, path.ini, config.php, php.ini
-│   ├── dataweb/              # aplikasi web + skrip sinkronisasi
-│   ├── temp/                 # pendataan.sql (52 MB), dapodik_app.sql
-│   ├── php/                  # PHP Windows  (tidak dipakai container)
-│   ├── webserver/            # Apache Windows (tidak dipakai container)
-│   └── pgsql/                # PostgreSQL Windows (tidak dipakai container)
-├── Dockerfile                # php:7.2-apache + ionCube Linux
-├── docker-compose.yml
-├── docker-entrypoint.sh      # socat 5432/5433/54532 -> db:5432
-├── install.sh  start.sh  stop.sh
+├── Dockerfile                    # php:7.2-apache + ionCube Loader Linux 7.2
+├── docker-compose.yml            # layanan db (postgres:11) + web; port 5432, 5774, 5775
+├── docker-entrypoint.sh          # socat 5432/5433/54532 -> db:5432
+├── install.sh                    # build + jalankan + konfigurasi database (idempoten)
+├── start.sh                      # nyalakan
+├── stop.sh                       # hentikan
+├── .dockerignore                 # kecualikan binary Windows dari build context
+├── .gitignore                    # kecualikan installer & binary Windows dari git
+├── README.md                     # dokumentasi lengkap (ini)
+├── dapodik_linux_container_guide.md  # panduan singkat
 ├── tests/
-│   ├── test_fungsional.sh    # 112 pemeriksaan fungsional
-│   └── test_stabilitas.sh    # uji beban & ketahanan
-└── .dockerignore
+│   ├── test_fungsional.sh        # 112 pemeriksaan fungsional
+│   └── test_stabilitas.sh        # uji beban & ketahanan (725 request)
+└── app/                          # hasil pembongkaran installer
+    ├── config/                   # 8 berkas, 140 KB: install.ini, path.ini,
+    │                             #   config.php, checkport.php, php.ini,
+    │                             #   httpd.conf, postgresql.conf,
+    │                             #   pendataan-conf.php
+    ├── dataweb/                  # 7.726 berkas, 30 MB — inti aplikasi
+    │   ├── apps/
+    │   │   ├── web/              #   819 berkas — DocumentRoot (index.php,
+    │   │   │                     #   main.html, aset CSS/JS/gambar)
+    │   │   ├── src/              #   2.978 berkas — DataDikdas (Auth, Model, ...)
+    │   │   ├── vendor/           #   3.621 berkas — Silex, Symfony, Propel, PHPExcel
+    │   │   ├── app/              #   konfigurasi Propel (pendataan-conf.php
+    │   │   │                     #   + berkas asli .orig.php)
+    │   │   └── tmp/              #   install.ini — dibuat install.sh
+    │   └── synch_dikdas/         # 300 berkas — modul sinkronisasi & prefill
+    ├── temp/                     # 4 berkas, 50 MB
+    │   ├── pendataan.sql         #   dump 271 tabel; diimpor otomatis saat
+    │   │                         #   container db pertama dinyalakan
+    │   ├── 00-create-dapodik-user.sql  # role dapodik_user, dijalankan lebih dulu
+    │   ├── dapodik_app.sql       #   dump 8 tabel metadata aplikasi
+    │   └── pass.txt
+    ├── icon/logo_dapodik.ico
+    ├── Readme.txt
+    └── Uninstall.txt
 ```
 
-Folder `app/php`, `app/webserver`, dan `app/pgsql` (±112 MB) adalah binary
-Windows asli. Tidak dipakai saat berjalan, tetapi disimpan sebagai referensi
-dan sudah dikecualikan dari build context.
+### Berkas yang sengaja tidak ikut di-commit
+
+`.gitignore` mengecualikan berikut agar repositori ringan dan tidak melanggar
+batas GitHub (100 MiB per berkas):
+
+| Berkas (lokal) | Ukuran | Alasan |
+|---|---|---|
+| `Dapodik_2027.exe` | 100 MB | installer asli, tidak dibutuhkan untuk berjalan |
+| `app/php/` | 60 MB | PHP **Windows** — container memakai `php:7.2-apache` |
+| `app/webserver/` | 31 MB | Apache **Windows** — container memakai Apache bawaan image |
+| `app/pgsql/` | 21 MB | PostgreSQL **Windows** — container memakai `postgres:11-alpine` |
+| `app/temp/vcredist_x86-2015.exe` | 14 MB | pustaka Visual C++ bawaan installer |
+| `C$/` | 268 KB | artefak ekstraksi dengan nama path Windows |
+| `*.log`, `mod_sied.so` | — | artefak runtime, dibuat ulang oleh aplikasi |
+
+Akibatnya `app/` di mesin lokal berukuran **300 MB**, sedangkan yang ter-commit
+hanya **80 MB**. Berkas-bers di atas tidak diperlukan untuk menjalankan
+aplikasi di Linux — PHP, Apache, dan PostgreSQL versi Linux seluruhnya diambil
+dari image Docker, sehingga clone dari GitHub sudah cukup untuk
+`./install.sh`.
