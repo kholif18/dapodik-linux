@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Installer & arsip asli — terlalu besar untuk GitHub (100 MiB per berkas)
+# ---------------------------------------------------------------------------
+/Dapodik_2027.exe
+/dapodik.tar.gz
+
+# ---------------------------------------------------------------------------
+# Binary Windows bawaan installer (±112 MB).
+# Tidak dipakai sama sekali oleh container Linux; PHP, Apache, dan
+# PostgreSQL versi Linux diambil dari image Docker.
+# ---------------------------------------------------------------------------
+/app/php/
+/app/webserver/
+/app/pgsql/
+/app/temp/*.exe
+
+# ---------------------------------------------------------------------------
+# Artefak ekstraksi installer — nama berkas memakai pemisah path Windows.
+# Tidak berada di dalam app/, jadi tidak ikut ter-mount ke container.
+# ---------------------------------------------------------------------------
+/C$/
+
+# ---------------------------------------------------------------------------
+# Artefak runtime (dibuat ulang oleh aplikasi saat berjalan)
+# ---------------------------------------------------------------------------
+/app/dataweb/apps/src/DataDikdas/tmp/mod_sied.so
+/app/dataweb/apps/src/DataDikdas/tmp/log.txt
+*.log
+
+# ---------------------------------------------------------------------------
+# Editor & sistem
+# ---------------------------------------------------------------------------
+.DS_Store
+*.swp
+*~

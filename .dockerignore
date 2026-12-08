@@ -1,0 +1,6 @@
+app/pgsql
+app/webserver
+app/temp/*.sql
+app/temp/*.exe
+C$
+.git

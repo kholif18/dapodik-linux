@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:11-alpine
+    container_name: dapodik_db
+    environment:
+      POSTGRES_DB: pendataan
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./app/temp/00-create-dapodik-user.sql:/docker-entrypoint-initdb.d/00-create-dapodik-user.sql
+      - ./app/temp/pendataan.sql:/docker-entrypoint-initdb.d/01-pendataan.sql
+      - dapodik_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  web:
+    build: .
+    container_name: dapodik_web
+    ports:
+      - "5774:80"
+      - "5775:80"
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  dapodik_pgdata:
