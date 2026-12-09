@@ -1,50 +1,60 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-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
-TbixMdcLACxb2yRWlKN0bMEEkhwi5g7lnm==
+<?php
+
+// Helper konfigurasi endpoint client untuk kebutuhan SYNC_CONFIG
+function getDefaultSyncClientUrls() {
+	return array(
+		'ajax' => 'ajax.php',
+		'register' => '?act=register',
+		'tarikData' => '?act=tarikData',
+		'syncALL' => '?act=syncALL',
+		'selesai' => '?act=selesai',
+		'prefill' => '?act=prefill',
+		'sendToken' => '?act=sendtoken',
+		'cekValidasi' => '?act=cekValidasi',
+		'cekVersi' => 'cek_versi.php',
+	);
+}
+
+// Menjamin semua key wajib tersedia; jika hilang/empty akan diisi default
+function normalizeSyncClientUrls($urls) {
+	$defaults = getDefaultSyncClientUrls();
+	if (!is_array($urls)) {
+		$urls = array();
+	}
+
+	foreach ($defaults as $key => $defaultValue) {
+		if (!isset($urls[$key]) || trim((string)$urls[$key]) === '') {
+			$urls[$key] = $defaultValue;
+		}
+	}
+
+	return $urls;
+}
+
+// Override endpoint dari environment (JSON) untuk kebutuhan dev/staging tanpa ubah kode
+function getSyncClientUrlOverridesFromEnvironment() {
+	$raw = getenv('SYNC_CLIENT_URL_OVERRIDES_JSON');
+	if ($raw === false || trim($raw) === '') {
+		return array();
+	}
+
+	$decoded = json_decode($raw, true);
+	if (json_last_error() !== JSON_ERROR_NONE) {
+		error_log('SYNC_CLIENT_URL_OVERRIDES_JSON invalid JSON: '.json_last_error_msg());
+		return array();
+	}
+
+	if (!is_array($decoded)) {
+		error_log('SYNC_CLIENT_URL_OVERRIDES_JSON must decode to JSON object/array.');
+		return array();
+	}
+
+	return $decoded;
+}
+
+function getSyncClientUrls() {
+	$defaults = getDefaultSyncClientUrls();
+	$overrides = getSyncClientUrlOverridesFromEnvironment();
+	$merged = array_merge($defaults, $overrides);
+	return normalizeSyncClientUrls($merged);
+}

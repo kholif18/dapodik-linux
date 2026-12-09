@@ -1,6 +1,22 @@
 <body>
 <div id="form">
 <fieldset class="fieldset">
+<legend><h3>versi 2027.a</h3></legend>
+	<ol>
+		<li><b style="color:green">[Perbaikan]</b> Pelepasan validasi wali kelas hanya diizinkan untuk satu rombel khusus jenjang SMA dan SMK.</li>
+	</ol>
+</fieldset>
+
+<fieldset class="fieldset">
+<legend><h3>versi 2027.a</h3></legend>
+	<ol>
+		<li><b style="color:blue">[Pembaruan]</b> Mengakomodir bentuk pendidikan baru Sekolah Nasional Terintegrasi (SNT) dan Sekolah Rakyat (SR).</li>
+		<li><b style="color:green">[Perbaikan]</b> <i>Bugs</i> untuk pemilihan Kelas Terbuka dan Kelas Jauh.</li>
+		<li><b style="color:green">[Perbaikan]</b> <i>Bugs</i> validasi rombongan belajar untuk SPK.</li>
+	</ol>
+</fieldset>
+
+<fieldset class="fieldset">
 <legend><h3>versi 2027</h3></legend>
 	<ol>
 		<li><b style="color:blue">[Pembaruan]</b> Penambahan sub menu Rombongan Belajar Keaksaraan bagi satuan pendidikan jenjang PKBM/SKB.</li>
@@ -27,7 +43,7 @@
 
 <fieldset class="fieldset">
 <legend><h3>versi 2026.c</h3></legend>
-	<ol>
+	<ol> 
 		<li><b style="color:green">[Perbaikan]</b> Perbaikan bug pada saat menyimpan pembelajaran.</li>
 		<li><b style="color:green">[Perbaikan]</b> Perbaikan validasi NIP, TMT PNS/CPNS ASN menjadi Warning.</li>
 		<li><b style="color:blue">[Pembaruan]</b> Pengaktifan fitur lanjutkan semester bagi rombongan belajar wali, ekstrakurikuler dan mata pilihan.</li>

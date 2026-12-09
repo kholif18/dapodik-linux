@@ -1,211 +1,272 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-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
-vIUsocnpqZxBMJYBCjaV6vjhTbUOPwXGTKKt
+<?php
+
+// Helper function untuk format nama tabel agar konsisten di semua tampilan
+function formatTableDisplayName($tableName) {
+	$label = (string)$tableName;
+	if (preg_match('/longitudinal/i', $label)) {
+		$label = 'rincian '.str_replace('longitudinal', '', $label);
+	}
+	return ucwords(str_replace('_', ' ', $label));
+}
+
+// Helper function untuk mendapatkan data perubahan dengan cache session
+function getSyncChangeLogData($sync, $sekolah_id, $act, $cacheTTL = 300) {
+	$dataLog = array();
+	// if (!$sekolah_id || $act === 'prefill' || !is_object($sync)) {
+	// 	return $dataLog;
+	// }
+
+	// $canUseCache = isset($_SESSION[SYNC]['cache_data_log']) && is_array($_SESSION[SYNC]['cache_data_log']);
+	// if ($canUseCache) {
+	// 	$cache = $_SESSION[SYNC]['cache_data_log'];
+	// 	$sameSekolah = isset($cache['sekolah_id']) && $cache['sekolah_id'] == $sekolah_id;
+	// 	$freshCache = isset($cache['ts']) && (time() - (int)$cache['ts'] <= $cacheTTL);
+	// 	if ($sameSekolah && $freshCache && isset($cache['data']) && is_array($cache['data'])) {
+	// 		return $cache['data'];
+	// 	}
+	// }
+
+	// // Saat finalisasi selesai, prioritaskan respons cepat dan hindari hitung ulang berat.
+	// if ($act === 'selesai') {
+	// 	return $dataLog;
+	// }
+
+	if (!function_exists('sqlGetData')) {
+		require_once __DIR__.'/../../core/sqlGetDate.php';
+	}
+
+	$tablearr = $sync->tablesendarr();
+	foreach ($tablearr as $table) {
+		if (!empty($_SESSION[LOGIN]['send_all'][$table])) {
+			$sql = sqlGetData(1, $table, $sekolah_id);
+		} else {
+			$sql = sqlGetData(3, $table, $sekolah_id);
+		}
+
+		if ($sql) {
+			$jumlah = $sync->formatcount($table, $sql);
+			if ($jumlah > 0) {
+				$dataLog[$table] = $jumlah;
+			}
+		}
+	}
+
+	$_SESSION[SYNC]['cache_data_log'] = array(
+		'sekolah_id' => $sekolah_id,
+		'ts' => time(),
+		'data' => $dataLog,
+	);
+
+	return $dataLog;
+}
+
+// Helper function untuk membangun URL pagination sinkronisasi
+function buildSyncPageUrl($tab, $ps, $pr, $pf, $qAct = '') {
+	return '?tab='.$tab.'&ps='.$ps.'&pr='.$pr.'&pf='.$pf.$qAct;
+}
+
+// Helper function untuk render compact pager pada tiap tab sinkronisasi
+function renderCompactPager($tab, $currentPage, $totalPages, $pageSent, $pageReceived, $pageReference, $pagerWindow, $qAct = '') {
+	if ($totalPages <= 1) {
+		return;
+	}
+
+	$start = max(1, $currentPage - (int)floor($pagerWindow / 2));
+	$end = min($totalPages, $start + $pagerWindow - 1);
+	$start = max(1, $end - $pagerWindow + 1);
+
+	echo '<div class="text-center" style="margin-top:12px;">';
+	echo '<ul class="pagination pagination-sm" style="margin:0;">';
+
+	$prevPage = $currentPage - 1;
+	$nextPage = $currentPage + 1;
+	$prevHref = '#';
+	$nextHref = '#';
+
+	if ($currentPage > 1) {
+		$ps = $pageSent;
+		$pr = $pageReceived;
+		$pf = $pageReference;
+		if ($tab === 'tab-sent') {
+			$ps = $prevPage;
+		} elseif ($tab === 'tab-received') {
+			$pr = $prevPage;
+		} else {
+			$pf = $prevPage;
+		}
+		$prevHref = buildSyncPageUrl($tab, $ps, $pr, $pf, $qAct);
+	}
+
+	if ($currentPage < $totalPages) {
+		$ps = $pageSent;
+		$pr = $pageReceived;
+		$pf = $pageReference;
+		if ($tab === 'tab-sent') {
+			$ps = $nextPage;
+		} elseif ($tab === 'tab-received') {
+			$pr = $nextPage;
+		} else {
+			$pf = $nextPage;
+		}
+		$nextHref = buildSyncPageUrl($tab, $ps, $pr, $pf, $qAct);
+	}
+
+	echo '<li'.($currentPage <= 1 ? ' class="disabled"' : '').'><a href="'.$prevHref.'">&laquo;</a></li>';
+
+	if ($start > 1) {
+		echo '<li><a href="'.buildSyncPageUrl($tab, $tab === 'tab-sent' ? 1 : $pageSent, $tab === 'tab-received' ? 1 : $pageReceived, $tab === 'tab-reference' ? 1 : $pageReference, $qAct).'">1</a></li>';
+		echo '<li class="disabled"><a href="#">...</a></li>';
+	}
+
+	for ($p = $start; $p <= $end; $p++) {
+		$ps = $pageSent;
+		$pr = $pageReceived;
+		$pf = $pageReference;
+		if ($tab === 'tab-sent') {
+			$ps = $p;
+		} elseif ($tab === 'tab-received') {
+			$pr = $p;
+		} else {
+			$pf = $p;
+		}
+		echo '<li'.($p == $currentPage ? ' class="active"' : '').'><a href="'.buildSyncPageUrl($tab, $ps, $pr, $pf, $qAct).'">'.$p.'</a></li>';
+	}
+
+	if ($end < $totalPages) {
+		echo '<li class="disabled"><a href="#">...</a></li>';
+		echo '<li><a href="'.buildSyncPageUrl($tab, $tab === 'tab-sent' ? $totalPages : $pageSent, $tab === 'tab-received' ? $totalPages : $pageReceived, $tab === 'tab-reference' ? $totalPages : $pageReference, $qAct).'">'.$totalPages.'</a></li>';
+	}
+
+	echo '<li'.($currentPage >= $totalPages ? ' class="disabled"' : '').'><a href="'.$nextHref.'">&raquo;</a></li>';
+	echo '</ul>';
+	echo '</div>';
+}
+
+// Helper function untuk render tabel hasil sinkronisasi pada setiap tab
+function renderSyncResultTable($rows, $totalRows, $startIndex, $sumSuccess, $sumFailed, $emptyMessage) {
+	echo '<table class="table table-hover table-condensed" style="margin-bottom:0">';
+	echo '<thead><tr>';
+	echo '<th width="30" class="text-center">No.</th>';
+	echo '<th>Nama Data</th>';
+	echo '<th width="80" class="text-right">Sukses</th>';
+	echo '<th width="80" class="text-right">Gagal</th>';
+	echo '<th width="80" class="text-right">Total</th>';
+	echo '</tr></thead>';
+	echo '<tbody>';
+
+	if ($totalRows) {
+		$i = $startIndex;
+		foreach ($rows as $table => $nilai) {
+			$idSuccess = isset($nilai['id_success']) ? count($nilai['id_success']) : 0;
+			$idFailed = isset($nilai['id_failed']) ? count($nilai['id_failed']) : 0;
+			$total = $idSuccess + $idFailed;
+			$label = htmlspecialchars(formatTableDisplayName($table));
+			echo '<tr>';
+			echo '<td class="text-center">'.$i++.'</td>';
+			echo '<td>'.$label.'</td>';
+			echo '<td class="text-right">'.number_format($idSuccess, 0, '.', '.').'</td>';
+			echo '<td class="text-right">'.number_format($idFailed, 0, '.', '.').'</td>';
+			echo '<td class="text-right">'.number_format($total, 0, '.', '.').'</td>';
+			echo '</tr>';
+		}
+	} else {
+		echo '<tr><td colspan="5" class="text-center text-muted">'.$emptyMessage.'</td></tr>';
+	}
+
+	echo '</tbody>';
+	if ($totalRows) {
+		echo '<tfoot><tr>';
+		echo '<td colspan="2" class="text-right"><b>TOTAL</b></td>';
+		echo '<td class="text-right"><b>'.number_format($sumSuccess, 0, '.', '.').'</b></td>';
+		echo '<td class="text-right"><b>'.number_format($sumFailed, 0, '.', '.').'</b></td>';
+		echo '<td class="text-right"><b>'.number_format($sumSuccess + $sumFailed, 0, '.', '.').'</b></td>';
+		echo '</tr></tfoot>';
+	}
+	echo '</table>';
+}
+
+// Helper function untuk render ringkasan hasil per tab (done bar)
+function renderTabDoneBar($totalRows, $sumSuccess, $sumFailed) {
+	echo '<div class="tab-done-bar">';
+	echo '<span>&#9989;</span>';
+	echo '<span class="tdb-info">'.number_format($totalRows, 0, '.', '.').' tabel diproses</span>';
+	echo '<span class="tdb-ok">&#10003; '.number_format($sumSuccess, 0, '.', '.').' sukses</span>';
+	echo '<span class="tdb-sep">|</span>';
+	echo '<span class="tdb-fail">'.number_format($sumFailed, 0, '.', '.').' gagal</span>';
+	echo '</div>';
+}
+
+// Helper function untuk render paging data perubahan dengan fragment AJAX
+function renderChangeLogPager($currentPage, $totalPages, $pageQueryBuilder) {
+	if ($totalPages <= 1) {
+		return;
+	}
+
+	$window = 5;
+	$start = max(1, $currentPage - (int)floor($window / 2));
+	$end = min($totalPages, $start + $window - 1);
+	$start = max(1, $end - $window + 1);
+
+	echo '<div class="text-center" style="margin-top:12px;">';
+	echo '<ul class="pagination pagination-sm" style="margin:0;">';
+	echo '<li'.($currentPage <= 1 ? ' class="disabled"' : '').'><a class="change-log-page-link" href="'.htmlspecialchars($currentPage > 1 ? $pageQueryBuilder($currentPage - 1) : '#').'">&laquo;</a></li>';
+
+	if ($start > 1) {
+		echo '<li><a class="change-log-page-link" href="'.htmlspecialchars($pageQueryBuilder(1)).'">1</a></li>';
+		echo '<li class="disabled"><a href="#">...</a></li>';
+	}
+
+	for ($p = $start; $p <= $end; $p++) {
+		echo '<li'.($p == $currentPage ? ' class="active"' : '').'><a class="change-log-page-link" href="'.htmlspecialchars($pageQueryBuilder($p)).'">'.$p.'</a></li>';
+	}
+
+	if ($end < $totalPages) {
+		echo '<li class="disabled"><a href="#">...</a></li>';
+		echo '<li><a class="change-log-page-link" href="'.htmlspecialchars($pageQueryBuilder($totalPages)).'">'.$totalPages.'</a></li>';
+	}
+
+	echo '<li'.($currentPage >= $totalPages ? ' class="disabled"' : '').'><a class="change-log-page-link" href="'.htmlspecialchars($currentPage < $totalPages ? $pageQueryBuilder($currentPage + 1) : '#').'">&raquo;</a></li>';
+	echo '</ul>';
+	echo '</div>';
+}
+
+function renderChangeLogBlock($dataLog, $page_changes, $change_per_page, $requestParams) {
+	$change_total_rows = count($dataLog);
+	$change_total_pages = max(1, (int)ceil($change_total_rows / $change_per_page));
+	if ($page_changes < 1) $page_changes = 1;
+	if ($page_changes > $change_total_pages) $page_changes = $change_total_pages;
+	$change_rows = array_slice($dataLog, ($page_changes - 1) * $change_per_page, $change_per_page, true);
+	$change_start_index = (($page_changes - 1) * $change_per_page) + 1;
+	$pageQueryBuilder = function($targetPage) use ($requestParams) {
+		$params = $requestParams;
+		$params['pc'] = $targetPage;
+		$params['partial'] = 'changes';
+		return '?'.http_build_query($params);
+	};
+
+	echo '<table class="table table-hover table-bordered" width="100%">';
+	echo '<thead><tr><td width="10" align="center"><b>No.</b></td><td align="center"><b>Nama Data</b></td><td width="80" align="center"><b>Jumlah</b></td></tr></thead>';
+	echo '<tbody>';
+	if ($change_total_rows > 0) {
+		$i = $change_start_index;
+		$total = 0;
+		foreach ($change_rows as $table => $jumlah) {
+			$total += $jumlah;
+			echo '<tr>';
+			echo '<td align="center" scope="row">'.$i++.'</td>';
+			echo '<td>'.formatTableDisplayName($table).'</td>';
+			echo '<td align="right">'.number_format($jumlah, 0, '.', '.').'</td>';
+			echo '</tr>';
+		}
+	} else {
+		echo '<tr><td align="center" colspan="3">Tidak ada data yang mengalami perubahan</td></tr>';
+	}
+	echo '</tbody>';
+	if ($change_total_rows > 0) {
+		echo '<tfoot><tr><td colspan="2" align="right"><b>TOTAL</b></td><td align="right"><b>'.number_format($total, 0, '.', '.').'</b></td></tr></tfoot>';
+	}
+	echo '</table>';
+	if ($change_total_pages > 1) {
+		renderChangeLogPager($page_changes, $change_total_pages, $pageQueryBuilder);
+	}
+}

@@ -1,211 +1,353 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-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
+<?php
+/**
+ * SyncLogger Trait
+ * Logging and progress tracking for synchronization
+ */
+
+trait SyncLogger {
+	/**
+	 * Log synchronization message
+	 */
+	protected function logSync($message) {
+		// Clean up message
+		$message = str_replace('[microsoft][sql native client][sql server]incorrect syntax near ', 'Perubahan data ', $message);
+		$message = str_replace('_', ' ', $message);
+		
+		$timestamp = date('Y-m-d H:i:s');
+		$chr13 = chr(13) . chr(10);
+		$logMessage = "[$timestamp] $message$chr13";
+		
+		// Log to file
+		$dir = 'log/';
+		if(!file_exists($dir)) {
+			mkdir($dir);
+		}
+		
+		$fp = fopen($dir . LOG_FILE, 'a+');
+		fwrite($fp, $logMessage);
+		fclose($fp);
+	}
+	
+	/**
+	 * Tulis snapshot ringkas $_SESSION[SYNC] ke file terpisah (di luar penyimpanan
+	 * session PHP bawaan). Proses sinkronisasi berjalan lama dan menulis session
+	 * berkali-kali per detik; pada praktiknya polling ajax.php bisa terus membaca
+	 * versi lama (basi) walau proses utama terus menulis session yang baru. File
+	 * kecil ini dibaca langsung oleh ajax.php sehingga info progres tidak
+	 * bergantung pada mekanisme locking/penyimpanan session bawaan PHP.
+	 */
+	protected function snapshotProgress() {
+		$sid = session_id();
+		if (!$sid) {
+			return;
+		}
+		$dir = 'log/progress/';
+		if (!file_exists($dir)) {
+			@mkdir($dir);
+		}
+		
+		$tmpFiles = glob(rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . '*.tmp');
+
+		foreach ($tmpFiles as $file) {
+			if (is_file($file)) {
+				unlink($file);
+			}
+		}
+
+		$data = isset($_SESSION[SYNC]) && is_array($_SESSION[SYNC]) ? $_SESSION[SYNC] : array();
+		// Ikut sertakan pesan hasil akhir dari $_SESSION[LOGIN] (diisi oleh lastMessage()
+		// di epilog()) supaya halaman hasil (?act=selesai) juga bisa membaca pesan yang
+		// benar-benar terbaru lewat file ini, bukan lewat session PHP bawaan yang terbukti
+		// bisa basi saat dibaca dari proses/request lain.
+		$data['_login_message'] = isset($_SESSION[LOGIN]['message']) ? $_SESSION[LOGIN]['message'] : '';
+		$json = json_encode($data);
+		if ($json === false) {
+			return;
+		}
+		$file = $dir . 'progress_' . $sid . '.json';
+		$tmp = $file . '.' . uniqid('', true) . '.tmp';
+		if (@file_put_contents($tmp, $json) !== false) {
+			@rename($tmp, $file);
+		} else {
+			@unlink($tmp);
+		}
+	}
+
+	/**
+	 * Update progress status with per-table tracking
+	 */
+	protected function statusProgress($status) {
+		@header_remove('Set-Cookie');
+		@session_start();
+		$this->logSync($status);
+		$_SESSION[SYNC]['status'] = $status;
+		$_SESSION[SYNC]['last_message'] = $status;
+
+		if (!isset($_SESSION[SYNC]['tables_progress']) || !is_array($_SESSION[SYNC]['tables_progress'])) {
+			$_SESSION[SYNC]['tables_progress'] = array();
+		}
+
+		// Detect operation type from message
+		if (stripos($status, 'tarik data') !== false) {
+			$_SESSION[SYNC]['operation'] = 'Tarik Data';
+		} elseif (stripos($status, 'sinkronisasi') !== false) {
+			$_SESSION[SYNC]['operation'] = 'Sinkronisasi';
+		} elseif (stripos($status, 'registrasi') !== false) {
+			$_SESSION[SYNC]['operation'] = 'Registrasi';
+		}
+
+		$tableName = '';
+		$count = 0;
+
+		// Pattern 1: "Mengambil data >> [TableName N]" (offset chunk di dalam kurung)
+		if (preg_match('/\[(.+?)\s+(\d+)\]/', $status, $m)) {
+			$tableName = trim($m[1]);
+			$count = (int)$m[2];
+		}
+
+		// Pattern 1b: "Mengambil data.. N% [TableName]" (tanpa angka offset di dalam kurung,
+		// bentuk paling umum untuk setiap tabel referensi/data yang diambil satu per satu).
+		// Angka N% di sini adalah progres keseluruhan, bukan jumlah baris tabel ini, jadi
+		// tidak dipakai untuk mengisi 'count' agar tidak menampilkan jumlah data yang salah.
+		if ($tableName === '' && preg_match('/\[(.+?)\]/', $status, $mAlt)) {
+			$candidate = trim($mAlt[1]);
+			if ($candidate !== '') {
+				$tableName = $candidate;
+			}
+		}
+
+		// Pattern 2: "Mengecek data <Table Alias>" (umum pada fase kirim)
+		if ($tableName === '' && preg_match('/^Mengecek\s+data\s+(.+)$/i', trim($status), $m2)) {
+			$candidate = trim($m2[1]);
+			$candidateLower = strtolower($candidate);
+			if (
+				$candidateLower !== '' &&
+				strpos($candidateLower, 'dari server') === false &&
+				strpos($candidateLower, 'referensi') === false
+			) {
+				$tableName = ucwords($candidateLower);
+			}
+		}
+
+		if ($tableName !== '') {
+			// Mark previously active table as done when a new one starts
+			foreach ($_SESSION[SYNC]['tables_progress'] as $k => &$t) {
+				if (isset($t['status']) && $t['status'] === 'active' && $k !== $tableName) {
+					$t['status'] = 'done';
+				}
+			}
+			unset($t);
+
+			$existingCount = isset($_SESSION[SYNC]['tables_progress'][$tableName]['count'])
+				? (int)$_SESSION[SYNC]['tables_progress'][$tableName]['count']
+				: 0;
+
+			$_SESSION[SYNC]['tables_progress'][$tableName] = array(
+				'name'   => $tableName,
+				'count'  => ($count > 0 ? $count : $existingCount),
+				'status' => 'active',
+			);
+		}
+
+		$this->snapshotProgress();
+		session_write_close();
+	}
+
+	/**
+	 * Reset per-table progress tracking (call at start of each sync)
+	 */
+	protected function resetTableProgress() {
+		@header_remove('Set-Cookie');
+		@session_start();
+		$_SESSION[SYNC]['tables_progress'] = array();
+		$_SESSION[SYNC]['conflict_summary'] = array();
+		$_SESSION[SYNC]['operation'] = '';
+		$_SESSION[SYNC]['current_phase'] = '';
+		$_SESSION[SYNC]['conflict_summary'] = array(
+			'count' => 0,
+			'resolved' => 0,
+			'unresolved' => 0,
+			'tables' => array(),
+			'items' => array(),
+			'updated_at' => date('Y-m-d H:i:s'),
+		);
+		$this->snapshotProgress();
+		session_write_close();
+	}
+
+	/**
+	 * Set current sync phase (sent / received / reference)
+	 */
+	protected function setPhase($phase) {
+		@header_remove('Set-Cookie');
+		@session_start();
+		$_SESSION[SYNC]['current_phase'] = $phase;
+		$_SESSION[SYNC]['tables_progress'] = array();
+		$this->snapshotProgress();
+		session_write_close();
+	}
+
+	/**
+	 * Store conflict summary for final UI and log tracking
+	 */
+	public function getConflictSummary() {
+		@header_remove('Set-Cookie');
+		@session_start();
+		$summary = isset($_SESSION[SYNC]['conflict_summary']) && is_array($_SESSION[SYNC]['conflict_summary'])
+			? $_SESSION[SYNC]['conflict_summary']
+			: array();
+		if (empty($summary)) {
+			$summary = array(
+				'count' => 0,
+				'resolved' => 0,
+				'unresolved' => 0,
+				'tables' => array(),
+				'items' => array(),
+				'updated_at' => '',
+			);
+		}
+		session_write_close();
+
+		return $summary;
+	}
+
+	/**
+	 * Track a conflict event so the sync can continue and show a final summary
+	 */
+	protected function recordConflictSummary($table, $identifier, $message, $resolved = false, $schema = 'public') {
+		// Tabel instalasi hanya menyimpan info perangkat/link aktif, bukan data transaksional
+		// sekolah, jadi tidak relevan ditampilkan sebagai konflik data ke pengguna.
+		$tableBareName = strtolower(trim(str_replace(array('public.', 'dbo.'), '', (string)$table)));
+		if ($tableBareName === 'instalasi') {
+			return;
+		}
+
+		@header_remove('Set-Cookie');
+		@session_start();
+
+		if (!isset($_SESSION[SYNC]['conflict_summary']) || !is_array($_SESSION[SYNC]['conflict_summary'])) {
+			$_SESSION[SYNC]['conflict_summary'] = array(
+				'count' => 0,
+				'resolved' => 0,
+				'unresolved' => 0,
+				'tables' => array(),
+				'items' => array(),
+				'updated_at' => date('Y-m-d H:i:s'),
+			);
+		}
+
+		$summary =& $_SESSION[SYNC]['conflict_summary'];
+		$tableLabel = ucwords(str_replace('_', ' ', (string)$table));
+		$cleanMessage = trim(preg_replace('/\s+/', ' ', strip_tags((string)$message)));
+		if (strlen($cleanMessage) > 180) {
+			$cleanMessage = substr($cleanMessage, 0, 177) . '...';
+		}
+		if ($cleanMessage === '') {
+			$cleanMessage = 'Terjadi konflik data';
+		}
+
+		$summary['count'] = isset($summary['count']) ? ((int)$summary['count'] + 1) : 1;
+		if ($resolved) {
+			$summary['resolved'] = isset($summary['resolved']) ? ((int)$summary['resolved'] + 1) : 1;
+		} else {
+			$summary['unresolved'] = isset($summary['unresolved']) ? ((int)$summary['unresolved'] + 1) : 1;
+		}
+
+		if (!isset($summary['tables'][$table])) {
+			$summary['tables'][$table] = array(
+				'label' => $tableLabel,
+				'count' => 0,
+				'resolved' => 0,
+				'unresolved' => 0,
+			);
+		}
+		$summary['tables'][$table]['count']++;
+		if ($resolved) {
+			$summary['tables'][$table]['resolved']++;
+		} else {
+			$summary['tables'][$table]['unresolved']++;
+		}
+
+		$summary['items'][] = array(
+			'table' => $table,
+			'table_label' => $tableLabel,
+			'schema' => $schema,
+			'identifier' => trim((string)$identifier),
+			'message' => $cleanMessage,
+			'resolved' => $resolved ? 1 : 0,
+		);
+		if (count($summary['items']) > 8) {
+			$summary['items'] = array_slice($summary['items'], -8);
+		}
+		$summary['updated_at'] = date('Y-m-d H:i:s');
+
+		$stateLabel = $resolved ? 'ditangani otomatis' : 'perlu pengecekan';
+		$this->logSync('KONFLIK ['.$stateLabel.'] '.$tableLabel.' | '.$identifier.' | '.$cleanMessage);
+
+		$this->snapshotProgress();
+		session_write_close();
+	}
+	
+	/**
+	 * Get last message
+	 */
+	function lastMessage($message, $ishalt=false){
+		@header_remove('Set-Cookie');
+		@session_start();
+		$_SESSION[LOGIN]['message'] = $message;	
+		$this->token = null;
+		
+		foreach (glob("c:/prefill_dapodik/*.*") as $filename) {
+		@unlink($filename);
+		}
+		
+		if($_REQUEST['act']=='registrasi'){
+			$success = 1;
+			$kode = 1;
+			$message = 'Registrasi Berhasil';
+			
+			if($ishalt){
+				$success = 0;
+				$kode = 3;
+				$message = $_SESSION[LOGIN]['message'];
+			}
+			echo $callBack = "callbacksync({
+				'success' : $success,
+				'kode' : $kode,
+				'message': '$message'
+			})";
+
+		}
+		
+		if($_REQUEST['act']=='dataRapor'){
+			$success = 1;
+			$kode = 1;
+			
+			if($ishalt){
+				$success = 0;
+				$kode = 3;
+			}
+			echo $callBack = "Ext.data.JsonP.callbackrapor({
+				'success' : $success,
+				'kode' : $kode,
+				'message': '$message'
+			})";
+		}
+
+		session_write_close();
+			
+	}
+	
+	/**
+	 * Send log file to server
+	 */
+	protected function sendLogFile() {
+		if(file_exists('log/' . LOG_FILE)) {
+			$logContent = file_get_contents('log/' . LOG_FILE);
+			// Implementation for sending log to server
+			// This would use curlSend() from SyncCommunication trait
+			return true;
+		}
+		return false;
+	}
+}

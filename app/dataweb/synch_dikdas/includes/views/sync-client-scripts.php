@@ -1,61 +1,17 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
+<script type="text/javascript">
+<?php
+$isProcessAction = isset($act) && in_array($act, array('tarik', 'sinkronisasi', 'tarikData', 'syncALL', 'sync1'), true);
+$forceShowGlobalProgress = $isProcessAction;
+$clientShowGlobalProgress = $forceShowGlobalProgress || (!empty($show_global_progress));
 ?>
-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
+window.SYNC_CONFIG = {
+	isConnect: <?php echo $isConnect ? 'true' : 'false'; ?>,
+	isProcessAction: <?php echo $isProcessAction ? 'true' : 'false'; ?>,
+	showGlobalProgress: <?php echo $clientShowGlobalProgress ? 'true' : 'false'; ?>,
+	activeTab: '<?= $active_tab ?>',
+	urls: <?= json_encode(isset($syncClientUrls) ? $syncClientUrls : array(), JSON_UNESCAPED_SLASHES) ?>
+};
+</script>
+<script type="text/javascript" src="includes/js/sync-modern.js"></script>
+<script type="text/javascript" src="includes/js/sync-actions.js"></script>
+<script type="text/javascript" src="includes/js/sync-init.js"></script>

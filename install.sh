@@ -9,10 +9,10 @@ echo "      Setup & Install Dapodik 2027 di GNU/Linux       "
 echo "======================================================"
 
 echo "[1/5] Membangun image Docker..."
-docker-compose build
+docker compose build
 
 echo "[2/5] Menjalankan container Dapodik..."
-docker-compose up -d
+docker compose up -d
 
 echo "[3/5] Menunggu database PostgreSQL siap..."
 until docker exec dapodik_db pg_isready -U postgres > /dev/null 2>&1; do
@@ -30,6 +30,12 @@ echo "[4/5] Menyelaraskan install.ini aplikasi..."
 mkdir -p app/dataweb/apps/tmp
 cp app/config/install.ini app/dataweb/apps/tmp/install.ini
 echo "      app/config/install.ini -> app/dataweb/apps/tmp/install.ini"
+
+# Berkas kontrol anti-tamper (database/global/*) berisi filemtime berkas
+# konfigurasi. Dibuat ulang dari mtime terpasang agar overlay patch tidak
+# memicu peringatan "pengaturan database telah dimodifikasi secara ilegal".
+echo "      membuat berkas kontrol anti-tamper database..."
+docker exec dapodik_web php /var/www/html/config/generate_control_files.php
 
 # ---------------------------------------------------------------------------
 # [5/5] Konfigurasi database.

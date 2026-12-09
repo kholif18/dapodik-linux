@@ -1,56 +1,63 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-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
-9qaMHQVoGtP7
+<?php
+/**
+ * Factory Class
+ * Database connection singleton pattern (matches original sink_factory.php)
+ */
+
+class Factory {
+	private static $conn = null;
+	private static $pdo = null;
+	
+	public static function getConn() {
+		if (self::$conn == null) {
+			self::$conn = self::createConn();
+		}
+		return self::$conn;
+	}
+	
+	private static function createConn() {
+        // Load ADOdb
+        if(file_exists('includes/adodb/adodb.inc.php')) {
+            require_once('includes/adodb/adodb.inc.php');
+		    require_once('includes/adodb/adodb-exceptions.inc.php');
+        }
+        if(file_exists('../includes/adodb/adodb.inc.php')) {
+            require_once('../includes/adodb/adodb.inc.php');
+		    require_once('../includes/adodb/adodb-exceptions.inc.php');
+        }
+		
+		
+		// Use Config class properties (set from sinkronisasi.php)
+		$conn = ADONewConnection(Config::$driver);
+		
+		// Connect using Config properties
+		if(!$conn->Connect(Config::$server, Config::$resu, Config::$drowssap, Config::$database)){
+			die("<p>Error : Tidak bisa melakukan koneksi dengan database </p>");
+		}
+		
+		$conn->SetFetchMode(ADODB_FETCH_ASSOC);
+		
+		return $conn;
+	}
+	
+	public static function getPDO() {
+		if (self::$pdo == null) {
+			// Extract connection details from Config
+			$server_parts = explode(':', Config::$server);
+			$host = $server_parts[0];
+			$port = isset($server_parts[1]) ? $server_parts[1] : '5432';
+			
+			$dsn = "pgsql:host=$host;port=$port;dbname=" . Config::$database;
+			self::$pdo = new PDO($dsn, Config::$resu, Config::$drowssap);
+		}
+		return self::$pdo;
+	}
+	
+	public static function close() {
+		if (self::$conn) {
+			self::$conn->Close();
+			self::$conn = null;
+		}
+		self::$pdo = null;
+	}
+}

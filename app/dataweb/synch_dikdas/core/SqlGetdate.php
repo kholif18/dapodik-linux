@@ -1,444 +1,1277 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
+<?PHP 
+
+function sqlGetData($jenis='', $tabel='', $sekolah_id='', $max_begin_sync='', $begin_sync='', $field="a.*", $SQL_COND=''){
+		$SQL='';
+		if($jenis == 1) // untuk keperluan prefill
+		{
+			$SQL_COND = $SQL_COND;
+		}	
+		
+		if($jenis == 2) // untuk keperluan sinkronisasi
+		{
+			$SQL_COND = ' and a.last_update > ' . "'".$max_begin_sync."'" .' and a.last_update <> ' ."'".$begin_sync."'";
+		}
+			
+		if($jenis == 3) // untuk keperluan getdata lokal sync
+		{
+			$SQL_COND = ' and a.last_update > a.last_sync ';
+		}	
+		
+		if($jenis == 4) // untuk keperluan cek soft delete data
+		{
+			$SQL_COND = ' and a.soft_delete = 1 ';
+		}	
+			
+	/*# mulai query #*/
+		if ($tabel == 'sekolah')
+			{
+				 $SQL = 	'select '.$field.' 
+									from sekolah a  
+									where (a.sekolah_id = ' . "'$sekolah_id' ". $SQL_COND	 . ' )';
+			} 
+		else if($tabel == 'ijazah_pd'
+			)
+				{
+			 $SQL = ' SELECT  '.$field.' 
+						FROM ' . $tabel . ' a  
+						join registrasi_peserta_didik b  on a.registrasi_id = b.registrasi_id 
+						join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+						and p.soft_delete = 0 and p.aktif = 1
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" .' ' .
+						$SQL_COND;
+			
+			}	
+
+		else if($tabel == 'peserta_didik' or
+				$tabel == 'kesejahteraan_pd' or
+				$tabel == 'sertifikasi_pd' or
+				$tabel == 'paspor_pd' OR
+				$tabel == 'kitas_pd'
+			)
+				{
+			 $SQL = ' SELECT  '.$field.' 
+						FROM ' . $tabel . ' a  
+						join registrasi_peserta_didik b  on a.peserta_didik_id = b.peserta_didik_id 
+						join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+						and p.soft_delete = 0 and p.aktif = 1
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" .' ' .
+						$SQL_COND;
+			
+			}
+		else if ( $tabel == 'akreditasi_sp'
+			or $tabel == 'blockgrant'
+			or $tabel == 'layanan_kebutuhan_khusus'
+			or $tabel == 'ptk_tugas_tambahan' 
+			or $tabel == 'sasaran_pengawasan' 
+			or $tabel == 'sekolah_longitudinal' 
+			or $tabel == 'tabel_selected_temp' 
+			or $tabel == 'vld_sekolah' 
+			or $tabel == 'sanitasi'
+			or $tabel == 'ptk_baru'		
+			or $tabel == 'peserta_didik_baru'
+			or $tabel == 'tugas_tambahan' 
+			or $tabel == 'mou' 
+			or $tabel == 'jurusan_sp'
+			or $tabel == 'unit_usaha'
+			or $tabel == 'layanan_khusus'
+			or $tabel == 'kepanitiaan'
+			or $tabel == 'ruang'
+			or $tabel == 'bangunan'
+			or $tabel == 'tanah'
+			or $tabel == 'buku'
+			or $tabel == 'alat'
+			or $tabel == 'angkutan'
+			or $tabel == 'izin_operasional'
+			or $tabel == 'sekolah_paud'
+			or $tabel == 'listrik'
+			or $tabel == 'internet'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+								and p.soft_delete = 0 and p.aktif = 1
+								where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				}
+		else if ( $tabel == 'prasarana_dari_blockgrant'
+			or $tabel == 'sarana_dari_blockgrant' 
+			or $tabel == 'angkutan_dari_blockgrant'
+			or $tabel == 'bangunan_dari_blockgrant'
+			or $tabel == 'tanah_dari_blockgrant'
+			or $tabel == 'alat_dari_blockgrant'
+			)
+				{
+					$SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a join blockgrant b on a.blockgrant_id = b.blockgrant_id
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1
+							where b.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				}
+		else if($tabel == 'peserta_didik_baru'
+		)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel . 
+				 ' a join ref.semester s on a.tahun_ajaran_id = s.tahun_ajaran_id and s.expired_date is null
+				 where peserta_didik_id is null and  sekolah_id = ' . "'$sekolah_id'". $SQL_COND.
+				 ' union SELECT  '.$field.' FROM ' . $tabel . 
+				 ' a join registrasi_peserta_didik b on a.peserta_didik_id = b.peserta_didik_id 
+				 join ref.semester s on a.tahun_ajaran_id = s.tahun_ajaran_id and s.expired_date is null
+				 where b.sekolah_id = ' . "'$sekolah_id'". $SQL_COND;
+				}
+						 
+		else if( $tabel == 'rombongan_belajar'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join ref.semester b on a.semester_id = b.semester_id
+								and b.periode_aktif = 1
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+								and p.soft_delete = 0 and p.aktif = 1
+								where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				} 	
+			
+		else if( $tabel == 'instalasi'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  where sekolah_id = ' . "'$sekolah_id'";
+				} 
+			
+		else if ( $tabel == 'anggota_panitia')
+			{
+			 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+							. ' a join kepanitiaan b on a.id_panitia = b.id_panitia
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1 
+							where b.sekolah_id = ' . "'$sekolah_id'"
+							. $SQL_COND;
+			}
+			
+			
+		else if ( $tabel == 'jur_sp_long')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a join jurusan_sp b on a.jurusan_sp_id = b.jurusan_sp_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1
+								where b.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				}
+			
+		else if($tabel == 'vld_dudi')
+				{
+				$SQL = 'SELECT  '.$field.' FROM ' . $tabel . ' a 
+									join mou b on a.dudi_id = b.dudi_id
+									and b.sekolah_id = ' . "'$sekolah_id'".
+									' join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+				
+		else if ( $tabel == 'anggota_gugus'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+								and p.soft_delete = 0 and p.aktif = 1 
+								where exists(select 1 from gugus_sekolah 
+											where sekolah_inti_id ='. "'$sekolah_id'".' 
+											and gugus_id = a.gugus_id ) 
+								and a.sekolah_id ='. "'$sekolah_id'".' 
+								'.$SQL_COND;
+				}
+				
+		else if ( $tabel == 'gugus_sekolah'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1  
+								where (a.sekolah_inti_id = ' . "'$sekolah_id'".')'
+								. $SQL_COND;
+				}
+		else if ( $tabel == 'data_dynamic'
+			)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1  
+								where (a.asal_data = '."'1'".' and a.sekolah_id = ' . "'$sekolah_id'".')'
+								. $SQL_COND;
+				}		
+		else if ($tabel == 'pengguna')
+				{
+				$SQL = "SELECT   $field   
+						FROM man_akses.$tabel a join man_akses.role_pengguna b on a.pengguna_id = b.pengguna_id
+						where b.sekolah_id =  '$sekolah_id'  $SQL_COND
+						union 
+						SELECT   $field   
+						FROM man_akses.$tabel a join man_akses.role_pengguna b on a.pengguna_id = b.pengguna_id
+						where b.sekolah_id =  '$sekolah_id'  $SQL_COND ";
+				}
+				
+		else if ($tabel == 'role_pengguna')
+				{
+				$SQL = "SELECT   $field   
+						FROM man_akses.$tabel a 
+						where a.sekolah_id =  '$sekolah_id'  $SQL_COND ";
+				}	
+
+		else if($tabel == 'program_inklusi')
+				{
+				$SQL = 'SELECT  '.$field.' FROM ' . $tabel. ' a 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+								and p.soft_delete = 0 and p.aktif = 1  
+								where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				} 
+			
+		else if($tabel == 'dudi')
+				{
+				$SQL = 'SELECT  '.$field.' FROM ' . $tabel . ' a   join mou b 
+									on a.dudi_id = b.dudi_id
+									and b.sekolah_id = ' . "'$sekolah_id'".'
+									 join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				} 
+			
+		else if( $tabel == 'vld_nilai_rapor')
+				{
+				$SQL = 'SELECT  '.$field.' 
+							FROM ' .$tabel. ' a join nilai.nilai_rapor d on a.nilai_id = d.nilai_id
+								  join anggota_rombel c on d.anggota_rombel_id = c.anggota_rombel_id
+								  join rombongan_belajar b on c.rombongan_belajar_id = b.rombongan_belajar_id
+								and b.sekolah_id = ' . "'$sekolah_id'".'
+								 join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+			
+		else if($tabel == 'vld_un')
+				{
+				$SQL = 'SELECT  a.* FROM ' .$tabel.' a   join nilai.un c  on c.un_id = a.un_id 
+									  join registrasi_peserta_didik b on c.registrasi_id = b.registrasi_id
+									and b.sekolah_id = ' . "'$sekolah_id'".' 
+									join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+								and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+			
+		else if($tabel == 'ptk_terdaftar')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+									where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+						if($jenis == 1)
+							$SQL = $SQL . " and soft_delete = 0 " ;		
+				} 
+
+		else if($tabel == 'registrasi_peserta_didik' or
+				$tabel == 'jadwal' )
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+									where  a.sekolah_id = ' . "'$sekolah_id'"
+								.  $SQL_COND ;
+						if($jenis == 1)
+							$SQL = $SQL . " and soft_delete = 0" ;
+				} 
+		else if($tabel == 'sarana' )
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+									where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND .
+							' union 
+								SELECT '.$field.'
+								FROM sarana_longitudinal b    join
+										(select x.*
+										from sarana x   
+										where x.sekolah_id = ' . "'$sekolah_id'" .' ) a
+								on a.sarana_id = b.sarana_id 
+								join man_akses.pengguna p on b.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+									where 1=1 '
+							. str_replace('a.','b.',$SQL_COND);
+				}
+		else if( $tabel == 'prasarana' )
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+									where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND.
+							' union 
+								SELECT '.$field.' 
+								FROM prasarana_longitudinal b    join
+										(select a.*
+										from prasarana a  
+										where  a.sekolah_id = ' . "'$sekolah_id'" . ' ) a
+								on a.prasarana_id = b.prasarana_id
+								join man_akses.pengguna p on b.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1  
+								where 1=1 '.
+								str_replace('a.','b.',$SQL_COND);
+				}
+
+		else if ($tabel == 'buku_alat')
+				{
+				 $SQL = 'SELECT  '.$field.'
+								 FROM ' . $tabel . ' a  
+								 join man_akses.pengguna p on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 
+								 where a.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND .
+								'union 
+									SELECT '.$field.' 
+									FROM buku_alat_longitudinal b    join
+											(select a.*
+											from buku_alat a  
+											where a.sekolah_id = ' . "'$sekolah_id'" .$SQL_COND .' ) a
+									on b.buku_alat_id = a.buku_alat_id 
+									join man_akses.pengguna p on b.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1 ';
+				} 
+
+		else if ($tabel == 'jurusan_kerjasama'
+				)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a    join (select x.jurusan_sp_id, x.sekolah_id
+													from jurusan_sp x  
+													where x.sekolah_id = ' . "'$sekolah_id'".' ) b
+								on a.jurusan_sp_id = b.jurusan_sp_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+				
+		else if ($tabel == 'akreditasi_prodi'
+				)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a    join (select x.jurusan_sp_id,x.sekolah_id 
+													from jurusan_sp x  
+													where x.sekolah_id = ' . "'$sekolah_id'".' ) b
+								on a.jurusan_sp_id = b.jurusan_sp_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+
+		else if ($tabel == 'vld_jurusan_sp'
+				)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a    join (select x.jurusan_sp_id,x.sekolah_id 
+													from jurusan_sp x  
+													where x.sekolah_id = ' . "'$sekolah_id'".' ) b
+								on a.jurusan_sp_id = b.jurusan_sp_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+
+		else if ($tabel == 'vld_mou'
+				)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a    join (select x.mou_id,x.sekolah_id 
+														from mou x  
+														where x.sekolah_id = ' . "'$sekolah_id'" . ' ) b
+								on a.mou_id = b.mou_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+
+		else if ($tabel == 'unit_usaha_kerjasama'
+				)
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a    join (select x.unit_usaha_id,x.sekolah_id 
+														from unit_usaha x  
+														where x.sekolah_id = ' . "'$sekolah_id'" .' ) b
+								on a.unit_usaha_id = b.unit_usaha_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+		else if($tabel == 'ptk' or
+				$tabel == 'bidang_sdm')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a    join (select distinct x.ptk_id,x.sekolah_id 
+											from ptk_terdaftar x  
+											where x.sekolah_id = ' . "'$sekolah_id'" .' ) b
+							on a.ptk_id = b.ptk_id 
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1				
+						where 1=1 ' . $SQL_COND 
+						;
+								
+				}
+
+		else if ($tabel == 'anak'
+			or $tabel == 'beasiswa_ptk'
+			or $tabel == 'buku_ptk'
+			or $tabel == 'diklat'
+			or $tabel == 'karya_tulis'
+			or $tabel == 'kesejahteraan'
+			or $tabel == 'nilai_test'
+			or $tabel == 'penghargaan'
+			or $tabel == 'riwayat_gaji_berkala'
+			or $tabel == 'rwy_fungsional'
+			or $tabel == 'rwy_kepangkatan'
+			or $tabel == 'rwy_pend_formal'
+			or $tabel == 'rwy_struktural'
+			or $tabel == 'rwy_sertifikasi'
+			or $tabel == 'tunjangan'
+			or $tabel == 'paspor_ptk' 
+			or $tabel == 'kitas_ptk'
+			)
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					.' a  join ptk_terdaftar b  on  a.ptk_id = b.ptk_id
+					join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+					where b.soft_delete = 0
+					and b.sekolah_id = ' . "'$sekolah_id'".'
+					 ' 
+					. $SQL_COND;
+			} 
+		 
+		 else if ($tabel == 'pengawas_terdaftar')
+				{
+				
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join ptk_terdaftar b  on  a.ptk_id = b.ptk_id 
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" .' '
+						. $SQL_COND.
+						' union
+						SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join sasaran_pengawasan b  on  a.pengawas_terdaftar_id = b.pengawas_terdaftar_id
+						where b.sekolah_id = ' . "'$sekolah_id'" .str_replace('a.','b.',$SQL_COND) .' ';
+				}	
+		
+		else if ($tabel == 'guru_sasaran_pengawas')
+				{
+				
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel . ' a  
+						join pengawas_terdaftar b  on  a.pengawas_terdaftar_id = b.pengawas_terdaftar_id 
+						join ptk_terdaftar c  on  c.ptk_id = b.ptk_id 
+						where c.soft_delete = 0 
+						and c.sekolah_id = ' . "'$sekolah_id'" .' '
+						. $SQL_COND.
+						' union
+						SELECT  '.$field.' FROM ' . $tabel . ' a  
+						join sasaran_pengawasan b  on  b.pengawas_terdaftar_id = b.pengawas_terdaftar_id
+						where b.sekolah_id = ' . "'$sekolah_id'" .str_replace('a.','b.',$SQL_COND) .' ';
+				}			
+
+		else if ($tabel == 'inpassing')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join ptk b  on a.ptk_id = b.ptk_id 
+						join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+						join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+						where c.soft_delete = 0 
+						and c.sekolah_id = ' . "'$sekolah_id'" .''
+						. $SQL_COND;
+				} 
+				
+				
+		else if( $tabel == 'anggota_rombel')
+			{
+					$SQL = 'SELECT  '.$field.' 
+							FROM ' . $tabel 
+							. ' a  join rombongan_belajar c  on  a.rombongan_belajar_id = c.rombongan_belajar_id	
+							join ref.semester s  on left(c.semester_id,4) = left(s.semester_id,4)
+								and s.periode_aktif = 1
+								and c.sekolah_id = ' . "'$sekolah_id'" .' 
+							join registrasi_peserta_didik b  on a.peserta_didik_id = b.peserta_didik_id 
+								and b.sekolah_id = c.sekolah_id
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+							where b.soft_delete = 0 
+								and b.sekolah_id = ' . "'$sekolah_id'" .' 
+								and b.jenis_keluar_id is null '
+					 . $SQL_COND ;
+			
+					
+			} 
+			
+					
+		else if( $tabel == 'beasiswa_peserta_didik'
+			or $tabel == 'peserta_didik_longitudinal'
+			or $tabel == 'prestasi'
+			)
+			{
+			 $SQL = ' SELECT  '.$field.' FROM ' . $tabel 
+							. ' a  join registrasi_peserta_didik b  on a.peserta_didik_id = b.peserta_didik_id 
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+								where b.soft_delete = 0 
+								and b.sekolah_id = ' . "'$sekolah_id'" .' '
+							. $SQL_COND;
+					 
+			} 
+			
+			
+		else if ($tabel == 'buku_alat_longitudinal')
+			{
+			 $SQL = 'SELECT '.$field.' 
+							FROM ' . $tabel 
+							. ' a  join buku_alat b  on a.buku_alat_id = b.buku_alat_id
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+							where b.sekolah_id = ' . "'$sekolah_id'" .' '
+							. $SQL_COND ;
+			}
+			
+		else if ($tabel == 'prasarana_longitudinal' 
+			or $tabel == 'vld_prasarana')
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join prasarana b  on a.prasarana_id = b.prasarana_id
+					join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+					where b.sekolah_id = ' . "'$sekolah_id'" .' '
+					 . $SQL_COND;
+			}
+			
+		else if ($tabel == 'lembaga_non_sekolah'
+			or $tabel == 'tetangga_kabkota')	
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join sekolah b  on a.kode_wilayah = b.kode_wilayah
+					join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+						where b.sekolah_id = ' . "'$sekolah_id'" .' '
+					 . $SQL_COND;
+			}	
+		
+	
+		else if ($tabel == 'pembelajaran')
+			{
+					$SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join rombongan_belajar b  on a.rombongan_belajar_id = b.rombongan_belajar_id
+										join ref.semester s  on b.semester_id = s.semester_id
+										and s.periode_aktif = 1	
+										join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+										and p.soft_delete = 0 and p.aktif = 1 								
+										where b.soft_delete = 0 
+										and b.sekolah_id = ' . "'$sekolah_id'" .' '
+					 . $SQL_COND. 
+					 " ORDER BY COALESCE(a.induk_pembelajaran_id, '00000000-78d8-492f-beec-c9cea048d7d8') ASC" ;			
+			} 
+		
+
+		else if ($tabel == 'vld_pembelajaran'
+				or $tabel == 'buku_pelajaran')
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join pembelajaran b  on a.pembelajaran_id = b.pembelajaran_id 
+						join rombongan_belajar c  on b.rombongan_belajar_id = c.rombongan_belajar_id 
+						join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+						where c.soft_delete = 0
+						and c.sekolah_id = ' . "'$sekolah_id'" .' '
+					 . $SQL_COND;
+			} 
+
+		else if ($tabel == 'sarana_longitudinal')
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join sarana b  on a.sarana_id = b.sarana_id
+					join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+						where b.sekolah_id = ' . "'$sekolah_id'" . ' '
+					 . $SQL_COND;
+			} 
+		
+		else if ($tabel == 'yayasan')
+			{
+			 $SQL = 'SELECT '.$field.' 
+							FROM ' . $tabel 
+							. ' a    join sekolah b  
+								on  a.yayasan_id = b.yayasan_id 
+								join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '.
+								$SQL_COND.'
+							where b.sekolah_id = ' . "'$sekolah_id'". str_replace('a.','b.',$SQL_COND);
+			}
+
+		else if ($tabel == 'vld_yayasan')
+			{
+			 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+					. ' a  join yayasan b  on a.yayasan_id = b.yayasan_id 
+					join sekolah c   on b.yayasan_id = c.yayasan_id
+					join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+					where c.sekolah_id = ' . "'$sekolah_id'" . ' '
+					. $SQL_COND;
+			}
+
+	/*# start table without sekolah_id relation #*/		 
+		else if (   $tabel == 'demografi' )
+			{
+			 $SQL = 'SELECT  '.$field.' FROM ' . $tabel. ' a  where 1 = 1 '
+						. $SQL_COND;
+			}
+			
+	/*# } of table without sekolah_id relation #*/			
+			
+			
+
+	/*# start table without soft_delete 
+			1. group_matpel
+			2. large_object
+			3. lembaga_pengangkat ->> masuk ref
+			4. log_pengguna
+			5. metode_kirim
+			6. register_pengiriman
+			7. sasaran_survey
+			8. tetangga_kabkota
+			all vld table
+	#*/	
+
+			/*# start table without sekolah_id relation #*/	
+		else if ($tabel == 'vld_demografi'
+				or $tabel == 'group_matpel'
+				or $tabel == 'lembaga_pengangkat')
+				{
+				 $SQL = 'SELECT  '.$field.' 
+						FROM ' . $tabel . ' a  
+						where 1 = 1';
+					if($jenis <> 4 )
+						$SQL = $SQL . $SQL_COND;
+				}	
+			/*# } of table without sekolah_id relation #*/
+						
+			/*# start table without sync control 
+					1. large_object
+					2. log_pengguna
+					3. metode_kirim ->> di hapus
+					4. register_pengiriman ->> di hapus
+					5. sasaran_survey
+			#*/			
+		else if ($tabel == 'sasaran_survey')
+					{
+					 $SQL = 'SELECT  '.$field.' 
+							FROM ' . $tabel . ' a
+							where a.sekolah_id = ' . "'$sekolah_id'";
+						if($jenis == 4 )
+							$SQL = $SQL . $SQL_COND;
+					}
+
+		else if ($tabel == 'large_object')
+					{
+					 $SQL = 'SELECT  '.$field.' FROM blob.' . $tabel 
+							. ' a  join sekolah_longitudinal b   on a.blob_id = b.blob_id 
+							join man_akses.pengguna p on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 
+								where b.sekolah_id = ' . "'$sekolah_id'" .' ';
+							if($jenis == 4 )
+									$SQL = $SQL . $SQL_COND;
+					}	
+		else if($tabel == 'matev_rapor')
+					{
+					$SQL = 'SELECT  distinct '.$field.' 
+								FROM nilai.'  .$tabel. ' a , rombongan_belajar b ,anggota_rombel c, man_akses.pengguna p
+								where  a.rombongan_belajar_id = b.rombongan_belajar_id
+								and a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								and b.sekolah_id = ' . "'$sekolah_id'" .
+								' and c.rombongan_belajar_id = b.rombongan_belajar_id 
+								and b.soft_delete = 0
+								and c.soft_delete = 0 '
+						 . $SQL_COND.
+						 ' union SELECT  distinct '.$field.' 
+								FROM nilai.'  .$tabel. ' a , rombongan_belajar b ,anggota_rombel c
+								where  a.rombongan_belajar_id = b.rombongan_belajar_id
+								and a.updater_id = ' . "'$sekolah_id'" .'
+								and b.sekolah_id = ' . "'$sekolah_id'" .
+								' and c.rombongan_belajar_id = b.rombongan_belajar_id 
+								and b.soft_delete = 0
+								and c.soft_delete = 0 '
+						 . $SQL_COND;
+						 
+					}
+								
+				
+		else if($tabel == 'un')
+					{
+					$SQL = 'SELECT '.$field.' FROM nilai.' .$tabel. ' a, registrasi_peserta_didik b, man_akses.pengguna p 
+									where a.registrasi_id = b.registrasi_id
+									and a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+									and b.soft_delete = 0
+									and b.sekolah_id = ' . "'$sekolah_id'"
+									. $SQL_COND.
+							' union SELECT '.$field.' FROM nilai.' .$tabel. ' a, registrasi_peserta_didik b 
+									where a.registrasi_id = b.registrasi_id
+									and a.updater_id = ' . "'$sekolah_id'" .'
+									and b.soft_delete = 0
+									and b.sekolah_id = ' . "'$sekolah_id'"
+									. $SQL_COND;
+					}
+				
+		else if($tabel == 'nilai_rapor' or
+				$tabel == 'nilai_ekskul' or
+				$tabel == 'nilai_smt' )
+					{
+					$SQL = 'SELECT  '.$field.' 
+								FROM nilai.'  .$tabel. ' a ,rombongan_belajar b ,anggota_rombel c, man_akses.pengguna p
+								where  a.anggota_rombel_id = c.anggota_rombel_id
+								and a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								and b.sekolah_id = ' . "'$sekolah_id'" .
+								' and c.rombongan_belajar_id = b.rombongan_belajar_id 
+								and b.soft_delete = 0
+								and c.soft_delete = 0 '
+						 . $SQL_COND.
+						 ' union SELECT  '.$field.' 
+								FROM nilai.'  .$tabel. ' a ,rombongan_belajar b ,anggota_rombel c
+								where  a.anggota_rombel_id = c.anggota_rombel_id
+								and a.updater_id = ' . "'$sekolah_id'" .'
+								and b.sekolah_id = ' . "'$sekolah_id'" .
+								' and c.rombongan_belajar_id = b.rombongan_belajar_id 
+								and b.soft_delete = 0
+								and c.soft_delete = 0 '
+						 . $SQL_COND;
+						 
+					}
+					
+		else if($tabel == 'bantuan_pd')
+					{
+					$SQL = 'SELECT  '.$field.' 
+								FROM '  .$tabel. ' a ,rombongan_belajar b ,anggota_rombel c, man_akses.pengguna p 
+								where  a.anggota_rombel_id = c.anggota_rombel_id
+								and a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								and b.sekolah_id = ' . "'$sekolah_id'" .
+								' and c.rombongan_belajar_id = b.rombongan_belajar_id 
+								and b.soft_delete = 0
+								and c.soft_delete = 0 '
+						 . $SQL_COND;
+						 
+					}	
+					
+		
+							
+		else if ($tabel == 'log_pengguna')
+						{
+						 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+								. ' a  join man_akses.pengguna b  on a.pengguna_id = b.pengguna_id and 1=2
+									where b.sekolah_id = ' . "'$sekolah_id'".' ' ;
+								if($jenis == 4 )
+									$SQL = $SQL . $SQL_COND;
+						}
+				
+			/*# } of table without sync control #*/	
+					
+		else if($tabel == 'akt_pd')
+				{
+				$SQL = 'SELECT  '.$field.' FROM ' . $tabel . ' a join mou b 
+									on a.mou_id = b.mou_id
+									and b.sekolah_id = ' . "'$sekolah_id'" .'
+									join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+				}
+
+		else if($tabel == 'vld_akt_pd'
+			or $tabel == 'anggota_akt_pd'
+			or $tabel == 'bimbing_pd'){
+				$SQL = 'SELECT  '.$field.' FROM ' . $tabel . ' a 
+								join akt_pd b on a.id_akt_pd = b.id_akt_pd
+								join mou c on c.mou_id = b.mou_id
+									and c.sekolah_id = ' . "'$sekolah_id'".'
+								join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1 '
+								. $SQL_COND;
+			}		
+				
+		else if ($tabel == 'vld_tugas_tambahan')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join tugas_tambahan b  on a.ptk_tugas_tambahan_id = b.ptk_tugas_tambahan_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where b.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 
+		
+		else if ($tabel == 'vld_rombel'
+			or $tabel == 'kelas_ekskul')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join rombongan_belajar b  on a.rombongan_belajar_id = b.rombongan_belajar_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where b.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 
+			
+		else if ($tabel == 'vld_pd_long')
+				{
+				 $SQL = ' SELECT '.$field.' FROM ' . $tabel 
+							. ' a  join registrasi_peserta_didik b  on a.peserta_didik_id = b.peserta_didik_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								where b.soft_delete = 0 
+								and b.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 ){
+							$SQL = $SQL . $SQL_COND;
+						}
+				} 	
+		else if ($tabel == 'vld_inpassing')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join inpassing b  on a.inpassing_id = b.inpassing_id 
+						  join ptk c  on b.ptk_id = c.ptk_id 
+						  join ptk_terdaftar d  on c.ptk_id = d.ptk_id 
+						  join man_akses.pengguna p  on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1
+						  where d.soft_delete = 0 
+						  and d.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 
+		
+		else if ($tabel == 'vld_tunjangan')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join  tunjangan b  on a.tunjangan_id = b.tunjangan_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}
+		
+		else if ($tabel == 'vld_rwy_struktural')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_struktural b  on a.riwayat_struktural_id = b.riwayat_struktural_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id 
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+				
+		else if ($tabel == 'vld_rwy_sertifikasi')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_sertifikasi b  on a.riwayat_sertifikasi_id = b.riwayat_sertifikasi_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . '';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+		
+		else if ($tabel == 'vld_rwy_pend_formal')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_pend_formal b  on a.riwayat_pendidikan_formal_id = b.riwayat_pendidikan_formal_id 
+						join ptk_terdaftar c  on b.ptk_id = c.ptk_id 
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where c.soft_delete = 0 
+						and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+		
+		else if ($tabel == 'vld_rwy_kepangkatan')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_kepangkatan b  on a.riwayat_kepangkatan_id = b.riwayat_kepangkatan_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+				
+		else if ($tabel == 'vld_rwy_fungsional')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_fungsional b  on a.riwayat_fungsional_id = b.riwayat_fungsional_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+		
+		else if ($tabel == 'vld_penghargaan')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join penghargaan b  on a.penghargaan_id = b.penghargaan_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+				
+		else if ($tabel == 'vld_nilai_test')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join nilai_test b  on a.nilai_test_id = b.nilai_test_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}
+				
+		else if ($tabel == 'vld_kesejahteraan')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join kesejahteraan b  on a.kesejahteraan_id = b.kesejahteraan_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id 
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}
+				 
+		else if ($tabel == 'vld_karya_tulis')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join karya_tulis b  on a.karya_tulis_id = b.karya_tulis_id 
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+		
+		else if ($tabel == 'vld_buku_ptk')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join buku_ptk b  on a.buku_id = b.buku_id
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}		
+		
+		else if ($tabel == 'vld_bea_ptk')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join beasiswa_ptk b  on a.beasiswa_ptk_id = b.beasiswa_ptk_id
+							join ptk_terdaftar c  on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 		
+				
+		else if ($tabel == 'vld_anak')
+				{
+				 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+						. ' a  join anak b  on a.anak_id = b.anak_id 
+							join ptk_terdaftar c   on b.ptk_id = c.ptk_id
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ' ;
+						 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 
+							
+		else if ($tabel == 'vld_prestasi')
+			{
+			 $SQL = '  SELECT '.$field.' FROM ' . $tabel 
+								. ' a  join prestasi b  on a.prestasi_id = b.prestasi_id 
+									join registrasi_peserta_didik c  on b.peserta_didik_id = c.peserta_didik_id 
+									join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+									where c.soft_delete = 0 
+									and c.sekolah_id = ' . "'$sekolah_id'" . ' ';
+					 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+			}	
+			
+		else if ($tabel == 'vld_bea_pd')
+			{
+			 $SQL = ' SELECT  '.$field.' FROM ' . $tabel 
+						. ' a   join beasiswa_peserta_didik b  on a.beasiswa_peserta_didik_id = b.beasiswa_peserta_didik_id 
+							join registrasi_peserta_didik c  on b.peserta_didik_id = c.peserta_didik_id 
+							join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+							where c.soft_delete = 0 
+							and c.sekolah_id = ' . "'$sekolah_id'" . ' ' ;
+					 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND	;
+			}	
+			
+		else if ($tabel == 'vld_nonsekolah')
+			{
+			 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+					. ' a  join lembaga_non_sekolah b   on a.lembaga_id = b.lembaga_id 
+						join sekolah c  on  c.kode_wilayah = b.kode_wilayah
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where c.sekolah_id = ' . "'$sekolah_id'". ' ' ;
+					 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+			}		
+		
+		else if( $tabel == 'vld_peserta_didik')
+			{
+			 $SQL = ' SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join registrasi_peserta_didik b  on a.peserta_didik_id = b.peserta_didik_id
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+					 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+			} 	
+			
+		else if ( $tabel == 'vld_ptk'	)
+				{
+				
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join ptk_terdaftar b  on a.ptk_id = b.ptk_id
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				} 
+		
+		else if ( $tabel == 'vld_sarana')
+			{
+			 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+					. ' a  join sarana b  on a.sarana_id = b.sarana_id
+					join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+					 if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+			} 
+		
+				
+		else if ( $tabel == 'rwy_kerja'	)
+				{
+				
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join ptk_terdaftar b  on a.ptk_id = b.ptk_id 
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where b.soft_delete = 0 
+						and b.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}
+
+		else if ( $tabel == 'vld_rwy_kerja'	)
+				{
+				
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+						. ' a  join rwy_kerja b  
+						on a.rwy_kerja_id=b.rwy_kerja_id
+						join ptk_terdaftar c  
+						on b.ptk_id = c.ptk_id 
+						join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+						where c.soft_delete = 0 
+						and c.sekolah_id = ' . "'$sekolah_id'" .' ';
+						if($jenis <> 4 )
+							$SQL = $SQL . $SQL_COND;
+				}
+				
+		else if($tabel == 'vld_ptk_terdaftar')
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join ptk_terdaftar b  
+								on a.ptk_terdaftar_id = b.ptk_terdaftar_id  
+								join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								where b.soft_delete = 0
+								and b.sekolah_id = ' . "'$sekolah_id'"
+								. $SQL_COND;
+				} 
+				
+		else if($tabel == 'vld_reg_pd' )
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a  join registrasi_peserta_didik b    
+								on a.registrasi_id=b.registrasi_id 
+								join man_akses.pengguna p  on a.updater_id = p.pengguna_id 
+									and p.soft_delete = 0 and p.aktif = 1
+								where b.soft_delete = 0 
+								and b.sekolah_id = ' . "'$sekolah_id'"
+								.  $SQL_COND;
+				} 		
+		
+		else if($tabel == 'tracer_lulusan' )
+				{
+				 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+								. ' a   join registrasi_peserta_didik b   
+								on a.registrasi_id = b.registrasi_id 
+								join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+								where b.soft_delete = 0 
+								and b.sekolah_id = ' . "'$sekolah_id'"
+								.  $SQL_COND;
+				}
+		
+		/*#tambahan strutur 298 */
+		if ($tabel == 'ruang_longitudinal')
+		{
+		 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+				. ' a join ruang b on a.id_ruang = b.id_ruang
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+				join ref.semester s on s.semester_id = a.semester_id
+				and s.expired_date is null
+				where b.sekolah_id = ' . "'$sekolah_id'" .' '
+				 . $SQL_COND;
+		}
+		
+	if ($tabel == 'bangunan_longitudinal')
+		{
+		 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+				. ' a join bangunan b on a.id_bangunan = b.id_bangunan
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+				join ref.semester s on s.semester_id = a.semester_id
+				and s.expired_date is null
+				where b.sekolah_id = ' . "'$sekolah_id'" .' '
+				 . $SQL_COND;
+		}	
+	
+	if ($tabel == 'tanah_longitudinal')
+		{
+		 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+				. ' a join tanah b on a.id_tanah = b.id_tanah
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+				join ref.semester s on s.tahun_ajaran_id = a.tahun_ajaran_id
+				and s.expired_date is null
+				where b.sekolah_id = ' . "'$sekolah_id'" .' '
+				 . $SQL_COND;
+		}
+		
+	if ($tabel == 'buku_longitudinal')
+		{
+		 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+				. ' a join buku b on a.id_buku = b.id_buku
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+				join ref.semester s on s.semester_id = a.semester_id
+				and s.expired_date is null
+				where b.sekolah_id = ' . "'$sekolah_id'" .' '
+				 . $SQL_COND;
+		}
+	
+	if ($tabel == 'alat_longitudinal')
+		{
+		 $SQL = 'SELECT '.$field.' FROM ' . $tabel 
+				. ' a join alat b on a.id_alat = b.id_alat
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+				join ref.semester s on s.semester_id = a.semester_id
+				and s.expired_date is null
+				where b.sekolah_id = ' . "'$sekolah_id'" .' '
+				 . $SQL_COND;
+		}	
+	
+	if ( $tabel == 'vld_alat')
+		{
+		 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+				. ' a join alat b on a.id_alat = b.id_alat
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+					where b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+				 if($jenis <> 4 )
+						$SQL = $SQL . $SQL_COND;
+		} 
+		
+	if ( $tabel == 'vld_angkutan')
+		{
+		 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+				. ' a join angkutan b on a.id_angkutan = b.id_angkutan
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+					where b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+				 if($jenis <> 4 )
+						$SQL = $SQL . $SQL_COND;
+		} 
+	if ( $tabel == 'vld_bangunan')
+		{
+		 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+				. ' a join bangunan b on a.id_bangunan = b.id_bangunan
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+					where b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+				 if($jenis <> 4 )
+						$SQL = $SQL . $SQL_COND;
+		} 
+	if ( $tabel == 'vld_tanah')
+		{
+		 $SQL = 'SELECT  '.$field.' FROM ' . $tabel 
+				. ' a join tanah b on a.id_tanah = b.id_tanah
+				join man_akses.pengguna p  on a.updater_id = p.pengguna_id  
+									and p.soft_delete = 0 and p.aktif = 1
+					where b.sekolah_id = ' . "'$sekolah_id'" . ' ';
+				 if($jenis <> 4 )
+						$SQL = $SQL . $SQL_COND;
+		} 
+	/*# } of table without soft delete #*/	
+				
+	return $SQL;
+	}
+    
 ?>
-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

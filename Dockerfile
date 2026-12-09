@@ -37,14 +37,21 @@ RUN curl -sL http://downloads.ioncube.com/loader_downloads/ioncube_loaders_lin_x
     && rm -rf /tmp/ioncube*
 
 # Enable Apache modules
-RUN a2enmod rewrite headers
+RUN a2enmod rewrite headers proxy proxy_http
 
-# Create Apache virtual host configuration for Dapodik
+# Create Apache virtual host configuration for Dapodik.
+#
+# The sync application (synch_dikdas) computes its install.ini location from
+# DOCUMENT_ROOT. It only works when it has its own DocumentRoot, so we serve it
+# on an internal loopback port and expose it to the browser through the main
+# port as /synch_dikdas (same origin, works behind Cloudflare HTTPS).
 RUN echo '<VirtualHost *:80>\n\
     ServerAdmin webmaster@localhost\n\
+    ServerName localhost\n\
     DocumentRoot /var/www/html/dataweb/apps/web\n\
     \n\
-    Alias /synch_dikdas /var/www/html/dataweb/synch_dikdas\n\
+    ProxyPass /synch_dikdas http://127.0.0.1:8081/\n\
+    ProxyPassReverse /synch_dikdas http://127.0.0.1:8081/\n\
     \n\
     <Directory /var/www/html/dataweb/apps/web>\n\
         Options -Indexes +FollowSymLinks +MultiViews\n\
@@ -52,14 +59,24 @@ RUN echo '<VirtualHost *:80>\n\
         Require all granted\n\
     </Directory>\n\
     \n\
+    ErrorLog ${APACHE_LOG_DIR}/error.log\n\
+    CustomLog ${APACHE_LOG_DIR}/access.log combined\n\
+</VirtualHost>\n\
+\n\
+Listen 127.0.0.1:8081\n\
+<VirtualHost 127.0.0.1:8081>\n\
+    ServerAdmin webmaster@localhost\n\
+    ServerName localhost\n\
+    DocumentRoot /var/www/html/dataweb/synch_dikdas\n\
+    \n\
     <Directory /var/www/html/dataweb/synch_dikdas>\n\
         Options -Indexes +FollowSymLinks +MultiViews\n\
         AllowOverride All\n\
         Require all granted\n\
     </Directory>\n\
     \n\
-    ErrorLog ${APACHE_LOG_DIR}/error.log\n\
-    CustomLog ${APACHE_LOG_DIR}/access.log combined\n\
+    ErrorLog ${APACHE_LOG_DIR}/sync-internal-error.log\n\
+    CustomLog ${APACHE_LOG_DIR}/sync-internal-access.log combined\n\
 </VirtualHost>' > /etc/apache2/sites-available/000-default.conf
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh

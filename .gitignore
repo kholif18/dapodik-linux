@@ -27,6 +27,13 @@
 /app/dataweb/apps/src/DataDikdas/tmp/log.txt
 *.log
 
+# Berkas kontrol anti-tamper dibuat ulang saat container start.
+/app/database/
+
+# Artefak crash & override sesi lokal (mengandung data instalasi).
+/app/dataweb/apps/web/core.*
+/app/dataweb/synch_dikdas/core/SyncTestSession.local.php
+
 # ---------------------------------------------------------------------------
 # Editor & sistem
 # ---------------------------------------------------------------------------

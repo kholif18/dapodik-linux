@@ -1,39 +1,46 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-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
+<?php
+/**
+ * Helpers Class
+ * Common utility functions
+ */
+
+class Helpers {
+	/**
+	 * Debug print variable
+	 */
+	public static function debug($var, $label = '') {
+		if(DEBUG) {
+			echo "<pre>";
+			if($label) echo "<strong>$label:</strong>\n";
+			print_r($var);
+			echo "</pre>";
+		}
+	}
+	
+	/**
+	 * Log message to file
+	 */
+	public static function log($message, $file = null) {
+		if($file === null) {
+			$file = LOG_FILE;
+		}
+		$timestamp = date('Y-m-d H:i:s');
+		$logMessage = "[$timestamp] $message\n";
+		file_put_contents("log/$file", $logMessage, FILE_APPEND);
+	}
+	
+	/**
+	 * Format number with thousand separator
+	 */
+	public static function formatNumber($number) {
+		return number_format($number, 0, ',', '.');
+	}
+	
+	/**
+	 * Sanitize string for SQL
+	 */
+	public static function sanitize($string) {
+		return addslashes(trim($string));
+	}
+
+}

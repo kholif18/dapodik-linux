@@ -1,63 +1,60 @@
-<?php //004fb
-if(!extension_loaded('ionCube Loader')){$__oc=strtolower(substr(php_uname(),0,3));$__ln='ioncube_loader_'.$__oc.'_'.substr(phpversion(),0,3).(($__oc=='win')?'.dll':'.so');if(function_exists('dl')){@dl($__ln);}if(function_exists('_il_exec')){return _il_exec();}$__ln='/ioncube/'.$__ln;$__oid=$__id=realpath(ini_get('extension_dir'));$__here=dirname(__FILE__);if(strlen($__id)>1&&$__id[1]==':'){$__id=str_replace('\\','/',substr($__id,2));$__here=str_replace('\\','/',substr($__here,2));}$__rd=str_repeat('/..',substr_count($__id,'/')).$__here.'/';$__i=strlen($__rd);while($__i--){if($__rd[$__i]=='/'){$__lp=substr($__rd,0,$__i).$__ln;if(file_exists($__oid.$__lp)){$__ln=$__lp;break;}}}if(function_exists('dl')){@dl($__ln);}}else{die('The file '.__FILE__." is corrupted.\n");}if(function_exists('_il_exec')){return _il_exec();}echo("Site error: the ".(php_sapi_name()=='cli'?'ionCube':'<a href="http://www.ioncube.com">ionCube</a>')." PHP Loader needs to be installed. This is a widely used PHP extension for running ionCube protected PHP code, website security and malware blocking.\n\nPlease visit ".(php_sapi_name()=='cli'?'get-loader.ioncube.com':'<a href="http://get-loader.ioncube.com">get-loader.ioncube.com</a>')." for install assistance.\n\n");exit(199);
-?>
-HR+cPwrX/vavM+E4FYAlgHeE9zMwpSHRhTCwaxQuSARmdrW148gJjoF+My1ZtFa540LtBKNGJJax
-4lTSkCr++E07JW4PPlfE/QuVss365xHW6Q+sGTldO5iuuE8WHhCfwJUBzYem8AGIM0zONoIr3/zs
-9kbx+Xoxd6c/2htwFy97dmttiAmZztXJ8bhAnWZ4u0LYL2ibfNZdBGP8RoiFnofC8GJq2XKVbnE4
-fLV7Au0T64wfETNoQ4nrn1JzGrDj1zi5ghpoogSHS3foimFYICmTJVhIrTXYhgB10HFjs6peRr5H
-k+v//xqOZJl/EHx3f9Rc+1JqQJlL2c7dkItOBBZHGI6G+zf48IQ9/Y/QGIQk5HIDQ59d+iYMmqsh
-X8Am7G7UaG8O6MyidDMw4aZnoG1IEHGRajmcp9UKhDP9kVJDzG+qbCPSQaAtVvBlBSbDjWqEDMAN
-tzRljJuIvmvKMxgCrWJIVw2RZsuGmasZ4TE5ZLIy11S79IuwcIDn8RvCvynis0ilBOGe+NTcl3HQ
-cIj2eU9ywWU4N9w7r13lsSFfnKBPc5ZSYpGHySq+uMpHa+onUoKwUI0MZYT3z7lX0r+d3JLK2Mng
-yckbdtFHTYC1xxRXX8KVjZc3ukwkZbJfzzEDxmrOOXbJCNpSmWih3UzhEUamWJzAONVl55ABkBua
-4mmPvhG7o/KNYnCindubcYZaiFaUCIngEfImo0wJqbztLnPxvjx9KEjx4iiHx1ZExuFKuN/WV5Dh
-S8QPNb4fViC0v5VZ4oyAtlliuiXzpPYboc87/2Ogila040gwgqpc40ipxUirQ/+HXaU1d2T7p40m
-H5VAG4qTCCk3m4HkxyGh4n2NRvc3UtP2XW+vYYDkDJ93NPFT50UjKDl6ClN4bM/t7KtOCjCnL5DU
-pXvk5yNCVQ6xpzEg45PLjQxy5JCD7rZ8/jHlMjmN/PIhU4EdyebYPMM7cJeFpSpUwkYxMBkDXqus
-eETy2daOpSYB1qq1Mp4U53rnUjohuSSxADvykjfCYRHESo+42rL3aCUVfupowQnL7/M9vthLDh7F
-ThOIQiP/eNegOfPbVVi/iM7QN+pOom79DD0XVVIDBeUFFR4+kz8SOMTfFsO7eNcg3db8PxVGnZw9
-qF/uGbJIl6AshHPuz5wTu9S2PwJSe05X32u8wvkEcLJpLHsS8CHnMyw0Zjh7j2gRe1eA+dvpZcN6
-zqpqu2p1jof0VnG4KgJpax7pFXvHUC8ej/YBLMTQpuTMVLUCgnWZ3lzUSxEFOf9TZXMQkwuH8+Sa
-aLujLWbqc1nCfmdgTS0qVP80naPEY8QNkMx2aKNZDxTIP7DReRqMdwXZwvz8kp3AzMY8bcLysOlL
-z0BXsjrTlPlND1QyuKbXIe2NAZXrgPuSQzKGqvHVQc6adF0LX7hfIPZHD3NqVIa3KA/0k7Umk9c9
-NqG4ej82fu60JBSaXLSZ47PLIsJUGoRWGtgSI4zyS6A002yCNSly1l2asUU6VRgZUPBy8tE7ll/r
-GGM3xh+WHerpzNzPwlQoiteFS+p368PMA3a5jNNf5liIgoQYcZSHL9scWhJ29tzQVzHl3hkA5LFI
-d6CEOihOK0kSwa2Fj3dogNShXc4gWKzgmGHKV3N0kZty27joUkRp3esCUffvB/LYLkA3SImJyD/8
-59vl5nQG1IDMy+92LrcJGWJ/4gWZOFE4Rlo1uAFjKJ8kYPpSIpFOmpfZ1YBpiBo7anAT/enEB84a
-XNnvHpNAypWdyW2JoTGm6DeEKLQAxFtw5qgyQwmWSzxLgKRrgU/is/XhUvDOK8XKzMnbWkLxbr2b
-oySoLFst3niRou1T+1d0jOi1hIc6VvxaZTulxng0wc6wAAI2K4A3tar1rqREoJOgnB3XRFj5YqVe
-i+cCJg9AJFMTlAi/wiMmbwMKgyx+6SoPy7hXNeoGtgDWJR6/j7bQgSqMWfHY3R73RYK49XlhlYis
-utJ0oZTvXEvGxyMaBgh7tOow2TEK0CGAGhaIUzTDq08z+GIGHucaYcDx/IGQ8rkeddDq6hW0CxV3
-oTWJYmF4lPjIDYER6xReViro9m+sXgce6CTtm2U7j0W8CWJyKjpL+lHsG5Pysw6pwty/9vyszkj2
-wknPoS0qAs5ZrTlI/HUUm5MmZdadMPJlWyvxeqSD5cgigmUdcX0sxhYFNkEeB/9ER7ZCxU2LdiXv
-i7KqWq6k7gJ4Ykn9DhHKU+tFNDPXzFnUBzAD14XP+ExICDdamdTVyFZ7Z37ijjPfepJUdsYaGZf2
-Wa2Ra2L5ZBgCxh0FnOV7Dq1B4WMA6R1jcaHaq75f+UNmgErOiBw8W0i5HJWmnQcbyaEA/cQazq3L
-o+iw7a0PnSrQOV+3noHVmHaQR0yt/q1Yi5xgxtQjeiSUkaWVpvAdCpyjnAaabLzI71G8c4Ru9hTj
-C13hubIVIlSMoWc0jFzSjdl+EHdoQV5xyNzLzNnv01IvRryCWm7YUtHOnBIfKM9Az79te6t6J3Ua
-GdLmZCbA117da/jEWxNKFL/KwUzlJeXTjE92A7lccnU9iRshnvbvtVHpCR/npEL1QcTemjnuQ3Bu
-i4odDHdnIiJNJlLxJ//EOs6u/WGXV5sVWDWCnrA5KCXXtyvDtyHpB0KlMU4+CONizkmrsAaiOtWl
-ljEyA5MG0xwtCwGU3VsiY6FYfudLS2AWRwcsYt6g+ADFfPnlIX4XLcSY+4A23nF+ydWhyamu9L51
-aIepYL9bD/1zOaa3uvwEfDZZdC/cdZVtTn6EVNTqyYMZgZQm0PWXNbVsRZPbayhoPqao7GrI562C
-GW9o7O3hzgHvylpxhTzYe+BOZELrdCkUQgOcZw+/BEBUBmSH/ADUnpQrcg5SYw8XjR0xWjZgdaGl
-iALq9+1JaFkOONtcnyYUr2CS2ghoafyA+aUthIsoKInSCBw+hRnBZKjofk7BLuFH5o70Hmprzmg3
-6YTwFfcSr7YynpHkRDbjaxsxgP8d7Q63RpUNV4Gxza2jb97fydejDvq1/GEmmXaSzu2dACjeHLyt
-li5xSHA20s+Y1qSwarzzC4zVtmwJdQZ37Jlot4y0RVuT0SnO2EONu1PPpXOic1mee3+4PW/TdWYK
-S2mLOv6CJhl6pW/JFw1X5fjrlZ25atmgU6zwo7eK/xY8RBD0xPuaMIa7n7+fBFtgCGqcTAUwI2Hr
-S9p2tl1sa760ctXLP/PMu/qG3A0qRLAjT+4BowT/lSZIr1OhNMcRcRVbeXq6kFIYhpMstQvNpThj
-4k3OHgtdfgWHKptAGnvEUdDxX1evzgCq+NDUTIKFTWDHsO/rAgw8jsDLoHFUX9QD/N2HKsWdmOt0
-W5QfnCXtaRRP41ucMqNYb3WlgAhCXJh2tqFbRwXXGnyJyhmxbKqURomFZlM7QxWiWQHrYy/QJ2eY
-p7lrTGcq/fr2x2v+C483EEkQWl9qmYedYiNn14/UBz457o7k/YvcYCi/GaRxN+Xx8uieo+0TlPlf
-UT/8PAL7lf5i+t/tJIgJg6GPm8f9MbX1uOgql6COdzoTFzn9K0vuMh9JlUIr+bmjPvsAcEL8huDk
-ctACYHf9sXgQE1Mkk5aCT/toao5Syu2UI20Xt8fBpIBl6wnZ0RzLefSOssCFvnZkhzqXlQqYM7O7
-Xy7cR1no/MdliKbZJ2/3mwOaFh5GKli6+6ZpzEQrIXcaKlKrWJDiRsjYbzIbbBCsEFnuCsLKf4s6
-Ov4imdxuFksRhwvHpriZY2wunHWNh82yjplw2GP/CjJh+7geJ4WEgVTJsAeCE/0m9/zDWo2oc3GH
-RnBNDb7pJqBXMlRE0Op/8kyhIxMkawLJDctGOvQkOtRjLsypKU9IJxcfBKuL8Zzw6RLFr7o5RDj6
-wb1UUcCf8ONibzk6ln3FTXNHiJ1vSjghzxEcoMlA9bEZMUUDoiwBGXqXibzcbLe0QKRXVv8dUNdx
-BaQPdqUhPpM55c+ErElOL0XO2F2rdMMVUOskTH+wtYUPUPguas1w0iarzY4qHBWpUDF18OhX2/Ro
-aDPoX6WBGI6mNvsGLpqUdzZQclGRLA1Bo8cS0BBEiFeb1x7HURaTp3KPPjXLI8V8jbWngtIlcijC
-gHQdJv+WGOzVIsbsrnDr93jj1e9QaI4hggsINajLF+mHUP9mXTeGAh3tJNtwXG7gXvf2boKqTbJF
-DnVN8ekUcuElIeyRmlcBAGKTtkyI6roznF1wBEaaSW3x3D9Use5gl51Z0RjAcq8qd/hbgH2Fv590
-69sYbyho9Jh09lPf77j310BvjA4igBm4w2HMzycmsLEktXGscJszkzziMNoSo3JqIQIVkaEQoqLN
-z/AW1TPr538+MkD2jnoyl599zm2UYh/cZiND7IiMFWrKrOqagtcztZZ0LU2B2HvcNNr4eKhRU7av
-NV57oDttlbP4+9LU8uHKQGQUVWgpu/zzfUgYdVPTXJ5Y5THifXQKjcrcTZUdD+p8d1FvU7KcN3i9
-cUWmQr+QCkYrjEWcpoq=
+<?php
+
+// Optional override lokal (non-versioned): core/SyncTestSession.local.php
+$syncTestLocalOverridePath = __DIR__.DIRECTORY_SEPARATOR.'SyncTestSession.local.php';
+if (file_exists($syncTestLocalOverridePath)) {
+	require_once($syncTestLocalOverridePath);
+}
+
+// Mengaktifkan mode test session hanya pada mode dev + env flag khusus
+function isSyncTestSessionEnabled() {
+	return (defined('DEV') && DEV == 1) && (defined('SYNC_ENABLE_TEST_SESSION') && SYNC_ENABLE_TEST_SESSION == 1);
+}
+
+// Warning non-fatal jika flag test dinyalakan di luar mode dev
+function logSyncTestSessionModeWarnings() {
+	$flagEnabled = (defined('SYNC_ENABLE_TEST_SESSION') && SYNC_ENABLE_TEST_SESSION == 1);
+	$isDevMode = (defined('DEV') && DEV == 1);
+
+	if ($flagEnabled && !$isDevMode) {
+		error_log('SYNC_ENABLE_TEST_SESSION=1 ignored because DEV != 1');
+	}
+}
+
+function getDefaultSyncTestSessionFixture() {
+	return array(
+		'sekolah_id' => '00000000-0000-0000-0000-000000000000',
+		'pengguna_id' => '00000000-0000-0000-0000-000000000000',
+		'kode_registrasi' => '000000000000000',
+		'id_instalasi' => '00000000-0000-0000-0000-000000000000',
+		'username' => 'user@example.com',
+	);
+}
+
+// Menjamin key fixture wajib selalu tersedia
+function normalizeSyncTestSessionFixture($fixture) {
+	$defaults = getDefaultSyncTestSessionFixture();
+	if (!is_array($fixture)) {
+		$fixture = array();
+	}
+
+	foreach ($defaults as $key => $defaultValue) {
+		if (!isset($fixture[$key]) || trim((string)$fixture[$key]) === '') {
+			$fixture[$key] = $defaultValue;
+		}
+	}
+
+	return $fixture;
+}
+
+// Fixture data dummy untuk test session sinkronisasi (hanya dipakai saat mode test aktif)
+function getSyncTestSessionFixture() {
+	$fixture = getDefaultSyncTestSessionFixture();
+	if (function_exists('getSyncTestSessionLocalFixture')) {
+		$localFixture = getSyncTestSessionLocalFixture();
+		if (is_array($localFixture)) {
+			$fixture = array_merge($fixture, $localFixture);
+		}
+	}
+	return normalizeSyncTestSessionFixture($fixture);
+}
